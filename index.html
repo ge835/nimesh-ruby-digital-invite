@@ -1016,7 +1016,7 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
     </div>
   </section>
 
-  <section class="mom" id="momA"><div class="z"><p class="mc rv" style="--i:0">Two hearts, one journey</p><div class="mp"><figure class="mf f1 rv" style="--i:1"><img src="img/mem/t1.webp" alt="" loading="lazy"></figure><figure class="mf f2 rv" style="--i:2"><img src="img/mem/t2.webp" alt="" loading="lazy"></figure><figure class="mf f3 rv" style="--i:3"><img src="img/mem/t3.webp" alt="" loading="lazy"></figure></div><p class="ms rv" style="--i:4">Nimesh &amp; Ruby</p></div></section>
+  <section class="mom" id="momA"><div class="z"><p class="mc rv" style="--i:0">Two hearts, one journey</p><div class="mp"><figure class="mf f1 rv" style="--i:1"><img src="mem/t1.webp" alt="" loading="lazy"></figure><figure class="mf f2 rv" style="--i:2"><img src="mem/t2.webp" alt="" loading="lazy"></figure><figure class="mf f3 rv" style="--i:3"><img src="mem/t3.webp" alt="" loading="lazy"></figure></div><p class="ms rv" style="--i:4">Nimesh &amp; Ruby</p></div></section>
 
   <section id="bw">
     <img class="bg" src="img/band-bg.webp" alt="" style="object-position:50% 100%">
@@ -1118,7 +1118,7 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
     </div>
   </section>
 
-  <section class="mom" id="momB"><div class="z"><p class="mc rv" style="--i:0">Moments we treasure</p><div class="mp"><figure class="mf f1 rv" style="--i:1"><img src="img/mem/t4.webp" alt="" loading="lazy"></figure><figure class="mf f2 rv" style="--i:2"><img src="img/mem/t5.webp" alt="" loading="lazy"></figure><figure class="mf f3 rv" style="--i:3"><img src="img/mem/t6.webp" alt="" loading="lazy"></figure></div><p class="ms rv" style="--i:4">25 years &middot; and counting</p></div></section>
+  <section class="mom" id="momB"><div class="z"><p class="mc rv" style="--i:0">Moments we treasure</p><div class="mp"><figure class="mf f1 rv" style="--i:1"><img src="mem/t4.webp" alt="" loading="lazy"></figure><figure class="mf f2 rv" style="--i:2"><img src="mem/t5.webp" alt="" loading="lazy"></figure><figure class="mf f3 rv" style="--i:3"><img src="mem/t6.webp" alt="" loading="lazy"></figure></div><p class="ms rv" style="--i:4">25 years &middot; and counting</p></div></section>
 
   <section id="ward">
     <img class="lay lf l" src="img/wardrobe-new-left-leave.webp" alt="">
@@ -1410,7 +1410,7 @@ document.getElementById('seal').addEventListener('click',()=>{const r=document.g
 (()=>{
 const g=document.getElementById('gal');if(!g)return;
 const L=[1,2,3,4,5,6,7,8,9,10,11,12],N=L.length,ph=[];
-for(let k=0;k<N;k++){const i=L[k];const f=document.createElement('div');f.className='ph';const im=new Image();im.src='img/mem/g'+i+'.webp';im.alt='Anniversary memory '+(k+1);im.loading=k<=3?'eager':'lazy';im.decoding='async';im.draggable=false;f.appendChild(im);g.appendChild(f);ph.push(f)}
+for(let k=0;k<N;k++){const i=L[k];const f=document.createElement('div');f.className='ph';const im=new Image();im.src='mem/g'+i+'.webp';im.alt='Anniversary memory '+(k+1);im.loading=k<=3?'eager':'lazy';im.decoding='async';im.draggable=false;f.appendChild(im);g.appendChild(f);ph.push(f)}
 let cur=0;
 function show(){ph.forEach((f,i)=>{const d=(i-cur+N)%N;f.className='ph'+(d===0?' s0':d===1?' sp':d===N-1?' sm':'')})}
 function next(k=1){cur=(cur+k+N)%N;show()}
