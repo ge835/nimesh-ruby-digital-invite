@@ -911,6 +911,25 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
 #rm .plate{z-index:5}
 #rm:not(.in) .cpr{opacity:0}
 #rm.in .cpr{animation:cpin 1.1s cubic-bezier(.2,.9,.3,1.1) .4s both}#rm .cpr{width:min(78%,300px)!important;bottom:18px!important}
+/* v69: real-phone fit (visible height is only ~600px after browser bars) */
+#bw .cpb{height:min(calc(100svh - 372px),86vw)!important;width:auto!important;max-width:none!important;bottom:22px!important}
+#bw .cps{bottom:12px!important;width:calc(min(calc(100svh - 372px),86vw)*.8)!important;max-width:290px}
+@media (max-height:700px){
+ #rm .z{translate:0 -44px}
+ #rm .plate{scale:.88;transform-origin:50% 100%}
+ #rm .cpr{width:min(78%,calc((100svh - 380px)*.785))!important;bottom:30px!important}
+ #hs .z{translate:0 -30px}
+ #hs .cph{width:min(66%,290px,calc((100svh - 440px)*1.2))!important}
+}
+#count .until,#count .ut,#count [class*=until]{text-shadow:0 1px 0 #fff,0 0 8px #fff,0 0 14px #fff}#count .cdn{color:#5a1f33!important;text-shadow:0 0 6px #fff,0 0 12px #fff,0 1px 0 #fff!important;font-weight:600}
+/* v70: auto-fit couples to the free space on ANY phone (sizes set by script via --cw) */
+#bw .cpb{width:var(--cw,min(58%,250px))!important;height:auto!important}
+#bw .cps{width:calc(var(--cw,200px)*1.05)!important;max-width:none!important}
+#rm .cpr{width:var(--cw,min(78%,300px))!important}
+#hs .cph{width:var(--cw,min(66%,290px))!important}
+/* countdown: sit higher so the caption clears the table on short phones */
+#count{padding-top:clamp(64px,calc(100svh*.115 + 4px),116px)!important}
+@media (max-height:700px){#count h2{margin-top:2px}#count .cdn{margin-top:6px}}#count .cdn{display:block;width:max-content;max-width:92%;margin:10px auto 0!important;padding:6px 18px;border-radius:999px;background:#fffffff2;border:1px solid #c9a24a;color:#6a2133!important;text-shadow:none!important;font-weight:600;box-shadow:0 3px 10px #6a213322}
 </style>
 
 </head>
@@ -1421,5 +1440,22 @@ lb.addEventListener('click',function(e){if(e.target===lb)close()});
 addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')set(cur+1);else if(e.key==='ArrowLeft')set(cur-1)});
 var sx=null;lb.addEventListener('pointerdown',function(e){sx=e.clientX},{passive:true});lb.addEventListener('pointerup',function(e){if(sx===null)return;var d=e.clientX-sx;sx=null;if(Math.abs(d)>45&&e.target===im)set(cur+(d<0?1:-1))},{passive:true});
 document.querySelectorAll('#momA .mf,#momB .mf').forEach(function(f){f.addEventListener('click',function(){var i=f.querySelector('img');if(i)open(i.getAttribute('src'))});f.setAttribute('role','button');f.setAttribute('tabindex','0');f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var i=f.querySelector('img');if(i)open(i.getAttribute('src'))}})});
+})();</script><script>(function(){
+function top(el,sec){var t=0;while(el&&el!==sec){t+=el.offsetTop;el=el.offsetParent}return t}
+function tr(el){var m=(getComputedStyle(el).translate||'').split(' ');var y=parseFloat(m[1]);return isNaN(y)?0:y}
+function fit(id,cls,ratio,minW,maxW,topFn,bottom){
+  var sec=document.getElementById(id),el=sec&&sec.querySelector(cls);if(!sec||!el)return;
+  var H=sec.clientHeight,W=sec.clientWidth,limit=topFn(sec);
+  var h=H-limit-bottom;if(h<60)h=60;
+  var w=h*ratio;w=Math.min(w,maxW,W*0.9);w=Math.max(w,minW);
+  sec.style.setProperty('--cw',Math.round(w)+'px');
+}
+function run(){
+  fit('bw','.cpb',520/765,110,300,function(s){var p=s.querySelector('.plate');var z=s.querySelector('.z');return top(z,s)+tr(z)+top(p,z)+p.offsetHeight+12},22);
+  fit('rm','.cpr',640/815,120,320,function(s){var h=s.querySelector('h2');var z=s.querySelector('.z');return top(z,s)+tr(z)+top(h,z)+h.offsetHeight+8},30);
+  fit('hs','.cph',620/522,120,290,function(s){var p=s.querySelector('.plate');var z=s.querySelector('.z');return top(z,s)+tr(z)+top(p,z)+p.offsetHeight+8},-6);
+}
+run();addEventListener('resize',run);addEventListener('orientationchange',function(){setTimeout(run,200)});addEventListener('load',run);setTimeout(run,600);setTimeout(run,2500);
+if(window.ResizeObserver){var ro=new ResizeObserver(run);document.querySelectorAll('#bw,#rm,#hs').forEach(function(x){ro.observe(x)})}
 })();</script></body>
 </html>
