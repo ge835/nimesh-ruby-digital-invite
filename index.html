@@ -939,6 +939,18 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
 #hero .hw{font-size:34px!important;line-height:1!important;color:#a8484b!important;font-weight:600}
 /* v75: ampersand larger still */
 #hero .hw{font-size:46px!important;color:#9a3a3e!important;text-shadow:0 1px 0 #fff9,0 0 8px #fff8;margin-top:-10px!important;margin-bottom:-8px!important}
+/* v76: wardrobe popup uses illustrated outfit cards */
+.wpop .wc{width:min(100%,calc(100svh*.5625),420px)!important;height:auto!important;aspect-ratio:9/16;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:block!important}
+.wpop .wp{position:absolute!important;inset:0!important;margin:0!important;border-radius:0!important;overflow:hidden}
+.wpop .wdbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.wpop .wdl{position:absolute;height:auto;display:block}
+.wpop .wb{position:absolute!important;left:6%;right:6%;top:68%;padding:0!important;text-align:center;z-index:5}
+.wpop .wb h3{font-size:clamp(20px,6.4vw,28px)!important}
+.wpop .wb p{font-size:clamp(11px,3.3vw,14px)!important;margin-top:6px!important}
+.wpop .wb p span{font-size:clamp(17px,5.4vw,23px)!important}
+.wpop .wx{right:8%!important;top:6%!important;z-index:30}
+@keyframes wdin{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
+.wpop.on .wl0{animation:wdin .7s cubic-bezier(.2,.9,.3,1.1) both}
 </style>
 
 </head>
@@ -1121,7 +1133,7 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
     <div class="plate rv" style="--i:2">
       <div class="row"><small>Date</small><b>Saturday, 9 January 2027</b></div>
       <div class="row"><small>Time</small><b>6:00 PM <em>onwards</em></b></div>
-      <div class="row"><small>Place</small><b>Lawn Area</b></div>
+      <div class="row"><small>Place</small><b>Royal Garden</b></div>
     </div>
   </section>
 
@@ -1225,6 +1237,10 @@ const WD=[
   bg:'linear-gradient(170deg,#ffe29a 0,#ffb27a 55%,#f4978e 100%)',pr:['🌻','🎸','🌺','🪇'],fg:['saree:#fff3c4:#ffc94d:Pastel Saree','kurta:#c6f0e0:#7ad1b4:Kurta Set','gown:#ffd1c4:#ff8f7d:Floral Dress','kurta:#fff0b8:#f2b84a:Linen Kurta'],pearl:0},
  {n:'The Royal Milan',t:'The <i>Royal</i> Milan',at:'Regal Indian Elegance',th:'Lehengas, sarees, sherwanis &amp; Jodhpuri bandhgala suits.',
   bg:'linear-gradient(170deg,#fde3d8 0,#f4b9a8 55%,#d9808a 100%)',pr:['👑','🥻','💍','🪔'],fg:['sherwani:#7a1f35:#4a0f20:Sherwani','lehenga:#c23a5a:#7a1535:Lehenga','bandh:#1f3a6a:#0f2146:Jodhpuri Bandhgala','saree:#d9a23a:#8a5a12:Saree'],pearl:0}];
+const WDL=[
+ {bg:'wd-bw-bg',l:[['wd-bw-fig','left:50%;top:13%;width:90%;translate:-50% 0;z-index:2'],['wd-bw-st1','left:9%;top:52%;width:14%;z-index:3'],['wd-bw-st2','left:7%;top:55%;width:10%;z-index:3']]},
+ {bg:'wd-hs-bg',l:[['wd-hs-fig','left:50%;top:12%;width:90%;translate:-50% 0;z-index:2'],['wd-hs-cap','left:8%;top:6%;width:24%;z-index:3'],['wd-hs-gtr','right:7%;top:46%;width:19%;z-index:3']]},
+ {bg:'wd-rm-bg',l:[['wd-rm-cur','left:8%;top:6%;width:38%;z-index:1'],['wd-rm-fig','left:50%;top:14%;width:90%;translate:-50% 0;z-index:2']]}];
 const SK='#e9bd9c',HR='#2a1a18';
 function fig(t,a,b){const g='<defs><linearGradient id="g'+t+a.slice(1)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>';const F='url(#g'+t+a.slice(1)+')';
  const head=(w)=>'<ellipse cx="50" cy="26" rx="'+(w||11)+'" ry="13" fill="'+SK+'"/><path d="M38 24C38 10 62 10 62 24C60 16 40 16 38 24Z" fill="'+HR+'"/><rect x="45" y="37" width="10" height="9" fill="'+SK+'"/>';
@@ -1242,9 +1258,9 @@ ar.innerHTML=WD.map((w,i)=>`<button type="button" class="arch a${i}" data-i="${i
 const pop=document.createElement('div');pop.className='wpop';pop.id='wpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
 pop.innerHTML='<div class="wc"><button type="button" class="wx" aria-label="Close">×</button><div class="wp"></div><div class="wb"><h3></h3><p class="wa"></p><p class="wt"></p></div></div>';
 document.getElementById('app').appendChild(pop);
-function openW(i){const w=WD[i];$('.wp',pop).style.background=w.bg;
- $('.wp',pop).innerHTML=(w.pearl?'<svg class="wpl" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 8Q100 56 200 20T400 14" fill="none" stroke="#ffd9e6" stroke-width="6" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 30Q100 70 200 38T400 34" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="1 12" stroke-linecap="round"/></svg>':'')+
-  w.pr.map((e,k)=>`<span class="wpr p${k}">${e}</span>`).join('')+'<span class="wst s1">✦</span><span class="wst s2">✦</span><div class="wfs n'+w.fg.length+'">'+w.fg.map((f,k)=>{const q=f.split(':');return `<div class="wf f${k}">${fig(q[0],'#'+q[1].replace('#',''),'#'+q[2].replace('#',''))}<em class="wl">${q[3]||''}</em></div>`}).join('')+'</div>';
+function openW(i){const w=WD[i];const L=WDL[i];
+ const wp=$('.wp',pop);wp.style.background='none';
+ wp.innerHTML='<img class="wdbg" src="img/'+L.bg+'.webp" alt="">'+L.l.map((x,k)=>'<img class="wdl wl'+k+'" src="img/'+x[0]+'.webp" alt="" style="'+x[1]+'">').join('');
  $('h3',pop).innerHTML=w.t;$('.wa',pop).innerHTML='Attire: <span>'+w.at+'</span>';$('.wt',pop).innerHTML='Think: <span>'+w.th+'</span>';
  pop.classList.add('on');document.documentElement.classList.add('wlock')}
 function closeW(){pop.classList.remove('on');document.documentElement.classList.remove('wlock')}
