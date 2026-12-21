@@ -1260,7 +1260,7 @@ pop.innerHTML='<div class="wc"><button type="button" class="wx" aria-label="Clos
 document.getElementById('app').appendChild(pop);
 function openW(i){const w=WD[i];const L=WDL[i];
  const wp=$('.wp',pop);wp.style.background='none';
- wp.innerHTML='<img class="wdbg" src="img/'+L.bg+'.webp" alt="">'+L.l.map((x,k)=>'<img class="wdl wl'+k+'" src="img/'+x[0]+'.webp" alt="" style="'+x[1]+'">').join('');
+ wp.innerHTML='<img class="wdbg" src="'+L.bg+'.webp" alt="">'+L.l.map((x,k)=>'<img class="wdl wl'+k+'" src="'+x[0]+'.webp" alt="" style="'+x[1]+'">').join('');
  $('h3',pop).innerHTML=w.t;$('.wa',pop).innerHTML='Attire: <span>'+w.at+'</span>';$('.wt',pop).innerHTML='Think: <span>'+w.th+'</span>';
  pop.classList.add('on');document.documentElement.classList.add('wlock')}
 function closeW(){pop.classList.remove('on');document.documentElement.classList.remove('wlock')}
