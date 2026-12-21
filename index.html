@@ -9,7 +9,7 @@
 <meta property="og:title" content="25 Years of Love - Nimesh &amp; Ruby">
 <meta property="og:description" content="The Malani Family invites you to celebrate their Silver Jubilee, 8 &amp; 9 January 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Rozha+One&family=Pacifico&family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Parisienne&family=Rozha+One&family=Pacifico&family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
 :root{--serif:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes','Brush Script MT',cursive;--plum:#8c3a3c;--gold:#c9a24a;--gold2:#f1d48a;--ink:#552028;--w:max(min(100vw,480px),56.25svh)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -932,6 +932,13 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
 @media (max-height:700px){#count h2{margin-top:2px}#count .cdn{margin-top:6px}}#count .cdn{display:block;width:max-content;max-width:92%;margin:10px auto 0!important;padding:6px 18px;border-radius:999px;background:#fffffff2;border:1px solid #c9a24a;color:#6a2133!important;text-shadow:none!important;font-weight:600;box-shadow:0 3px 10px #6a213322}
 .mf img{object-position:50% 28%!important}
 #gal .ph img{object-position:50% 30%}
+/* v73: Alex Brush for all names (clear capital N and R) */
+.hn,.opn,.ms,.nn{font-family:"Parisienne","Great Vibes",cursive!important}
+#hero h1.hn::first-letter{font-size:1em}
+/* v74: bigger ampersand */
+#hero .hw{font-size:34px!important;line-height:1!important;color:#a8484b!important;font-weight:600}
+/* v75: ampersand larger still */
+#hero .hw{font-size:46px!important;color:#9a3a3e!important;text-shadow:0 1px 0 #fff9,0 0 8px #fff8;margin-top:-10px!important;margin-bottom:-8px!important}
 </style>
 
 </head>
@@ -1070,7 +1077,7 @@ main>section:not(.vis) *,main>section:not(.vis) *::before,main>section:not(.vis)
       <div class="plate rv" style="--i:2;margin-left:auto;margin-right:auto">
         <div class="row"><small>Date</small><b>Friday, 8 January 2027</b></div>
         <div class="row"><small>Time</small><b>6:00 PM <em>onwards</em></b></div>
-        <div class="row"><small>Place</small><b>Lawn Area</b></div>
+        <div class="row"><small>Place</small><b>Royal Garden</b></div>
       </div>
     </div>
   </section>
@@ -1306,7 +1313,23 @@ const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const
 secs.forEach(s=>act.observe(s));
 
 /* music + start */
-window.MUSIC_ON=true; const aud=window.__aud=new Audio(MUSIC_ON?'music.mp3':'');aud.loop=true;aud.preload=MUSIC_ON?'auto':'none';aud.volume=.05;
+window.MUSIC_ON=true; const aud=window.__aud=(function(){
+  var URL_='music-loop.wav',AC=window.AudioContext||window.webkitAudioContext;
+  if(!MUSIC_ON)return new Audio('');
+  if(!AC){var a=new Audio(URL_);a.loop=true;a.preload='auto';a.volume=.05;return a}
+  var ctx=new AC(),g=ctx.createGain(),buf=null,src=null,vol=.05,loading=null,started=false;g.gain.value=vol;g.connect(ctx.destination);
+  function load(){if(loading)return loading;loading=fetch(URL_).then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej)})}).then(function(b){buf=b;return b});return loading}
+  load().catch(function(){});
+  var o={loop:true,preload:'auto',paused:true,
+    get volume(){return vol},set volume(v){vol=Math.max(0,Math.min(1,v));try{g.gain.setValueAtTime(vol,ctx.currentTime)}catch(e){g.gain.value=vol}},
+    play:function(){
+      return load().then(function(){
+        if(!started){src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(g);src.start(0);started=true}
+        return ctx.resume()}).then(function(){o.paused=false});
+    },
+    pause:function(){o.paused=true;try{ctx.suspend()}catch(e){}}
+  };
+  return o})();
 const mb=$('#mbtn');let opened2=false,wanted=false;
 function fade(to,ms){const from=aud.volume,t0=Date.now();clearInterval(window.__fi);window.__fi=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{aud.volume=from+(to-from)*k}catch(e){}if(k>=1)clearInterval(window.__fi)},60)}
 function playM(){if(!MUSIC_ON)return;wanted=true;window.__up=false;aud.volume=.05;aud.play().then(()=>{fade(.7,2500)}).catch(()=>{aud.volume=.7})}
